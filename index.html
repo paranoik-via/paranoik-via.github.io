@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Приложения — Расходы для Android</title>
+<meta name="description" content="Скачать «Расходы» — учёт личных финансов для Android — и прочитать политику конфиденциальности приложения.">
+<link rel="icon" href="finans/icon-512.png">
+<style>
+  :root {
+    /* Цвета — те же тона, что у страницы политики (finans/index.html) */
+    --bg: #f7faf9;             /* фон страницы */
+    --surface: #ffffff;        /* карточка */
+    --fg: #1c2733;             /* основной текст */
+    --muted: #5b6b77;          /* второстепенный текст */
+    --line: #d5e2dd;           /* линии и рамки */
+    --line-control: #7c8c87;   /* рамка второстепенной кнопки */
+    --accent: #2E7D32;         /* зелёный иконки приложения (фон знака ₽) */
+    --accent-press: #256829;   /* тот же зелёный при наведении и нажатии */
+    --accent-ink: #ffffff;     /* текст на акценте */
+    --focus: #1c2733;          /* рамка фокуса */
+
+    /* Шрифты: шрифт приложения — Roboto (Material), поэтому он первый;
+       дальше — системные с поддержкой кириллицы */
+    --font-body: system-ui, "Segoe UI", Roboto, sans-serif;
+    --font-display: Roboto, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+    /* Типографика: три размера (шкала ~1.25) */
+    --text-small: 14px;
+    --text-body: 16px;
+    --text-h2: 24px;
+    --weight-read: 400;
+    --weight-announce: 600;
+    --tracking-caps: 0.08em;
+    --tracking-tight: -0.01em;
+    --tracking-label: 0.02em;
+    --tracking-small: 0.01em;
+    --leading-tight: 1.2;
+    --leading-body: 1.6;
+    --leading-small: 1.5;
+
+    /* Раскладка */
+    --wrap: 680px;
+    --space-page-x: 20px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-8: 48px;
+    --radius: 16px;
+    --radius-icon: 22%;
+    --icon: 64px;
+    --control-h: 48px;
+
+    /* Движение */
+    --motion-fast: 120ms;
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: var(--weight-read) var(--text-body)/var(--leading-body) var(--font-body);
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding-inline: var(--space-page-x);
+  }
+
+  /* Шапка */
+  header.wrap {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-4);
+    border-bottom: 3px solid var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font: var(--weight-announce) var(--text-small)/var(--leading-small) var(--font-display);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+  }
+
+  main.wrap { padding-top: var(--space-6); }
+
+  /* Карточка приложения */
+  .app {
+    display: grid;
+    grid-template-columns: var(--icon) 1fr;
+    column-gap: var(--space-5);
+    row-gap: var(--space-5);
+    padding: var(--space-6);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .app-icon {
+    display: block;
+    width: var(--icon);
+    height: var(--icon);
+    border-radius: var(--radius-icon);
+  }
+  h2 {
+    margin: 0 0 var(--space-2);
+    font: var(--weight-announce) var(--text-h2)/var(--leading-tight) var(--font-display);
+    letter-spacing: var(--tracking-tight);
+  }
+  .app p { margin: 0; max-width: 65ch; }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+    letter-spacing: var(--tracking-small);
+    color: var(--muted);
+  }
+  .facts li + li { padding-left: var(--space-3); border-left: 1px solid var(--line-control); }
+
+  /* Действия */
+  .actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--control-h);
+    padding: 0 var(--space-5);
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) / 2);
+    font: var(--weight-announce) var(--text-body)/var(--leading-body) var(--font-display);
+    letter-spacing: var(--tracking-label);
+    text-decoration: none;
+    transition: background-color var(--motion-fast) var(--ease), border-color var(--motion-fast) var(--ease);
+  }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: var(--accent-press); border-color: var(--accent-press); }
+  .btn-secondary { background: var(--surface); border-color: var(--line-control); color: var(--fg); }
+  .btn-secondary:hover { background: var(--bg); }
+  a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+  .hint {
+    grid-column: 1 / -1;
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+    letter-spacing: var(--tracking-small);
+    color: var(--muted);
+  }
+
+  /* Подвал */
+  footer.wrap {
+    margin-top: var(--space-8);
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-8);
+    border-top: 1px solid var(--line);
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+    color: var(--muted);
+  }
+  footer p { margin: 0; }
+  footer a { color: var(--fg); text-underline-offset: 3px; }
+
+  @media (max-width: 560px) {
+    .app { padding: var(--space-5); column-gap: var(--space-4); row-gap: var(--space-4); }
+    /* Текст выходит из-под иконки на всю ширину карточки */
+    .app-body { display: contents; }
+    .app-body h2 { align-self: center; }
+    .app-body p, .facts { grid-column: 1 / -1; }
+    .facts { flex-direction: column; gap: var(--space-2) 0; }
+    .facts li + li { padding-left: 0; border-left: 0; }
+    .actions { flex-direction: column; align-items: stretch; }
+    .btn { width: 100%; padding: 0 var(--space-4); text-align: center; }
+  }
+
+  /* Нажатие сдвигает кнопку на пиксель — только без требования «меньше движения» */
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:active { transform: translateY(1px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="wrap" data-od-id="masthead">
+    <h1>Приложения</h1>
+  </header>
+
+  <main class="wrap">
+    <article class="app" data-od-id="app-rashody">
+      <img class="app-icon" src="finans/icon-512.png" width="64" height="64" alt="">
+      <div class="app-body">
+        <h2>Расходы</h2>
+        <p>Учёт личных финансов в телефоне: расходы по категориям, планы на будущее, отчёты по месяцам и по людям.</p>
+        <ul class="facts">
+          <li>Android 8.0 и новее</li>
+          <li>Без интернета, рекламы и аккаунтов</li>
+        </ul>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="finans/rashody-latest.apk">Скачать APK</a>
+        <a class="btn btn-secondary" href="finans/">Политика конфиденциальности</a>
+      </div>
+      <p class="hint">Скачается файл .apk — откройте его и следуйте подсказкам системы.</p>
+    </article>
+  </main>
+
+  <footer class="wrap" data-od-id="footer">
+    <p>Вопросы по приложениям: <a href="mailto:ivan@vbsite.ru">ivan@vbsite.ru</a></p>
+  </footer>
+</body>
+</html>
